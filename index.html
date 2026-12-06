@@ -1,0 +1,1588 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Yogacharya Khokan Baba — Official Yoga &amp; Wellness App</title>
+  <meta name="description" content="Official mobile-friendly YouTube channel app for Yogacharya Khokan Baba, N.I.S. Watch Yoga Asanas, Pranayama, Meditation, and Therapeutic Yoga videos.">
+  <meta name="theme-color" content="#0f0f0f">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Khokan Baba Yoga">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/svg+xml" href="./icons/icon-192.svg">
+  <link rel="apple-touch-icon" href="./icons/icon-192.svg">
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            yt: {
+              bg: '#0f0f0f',
+              surface: '#1f1f1f',
+              elevated: '#272727',
+              hover: '#3f3f3f',
+              red: '#ff0000',
+              redDark: '#cc0000',
+              text: '#f1f1f1',
+              muted: '#aaaaaa',
+              border: '#2e2e2e'
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root {
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+    html, body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+      overscroll-behavior-y: contain;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .safe-pt { padding-top: var(--safe-top); }
+    .safe-pb { padding-bottom: calc(var(--safe-bottom) + 0.5rem); }
+    .line-clamp-2 {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .line-clamp-3 {
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+  </style>
+</head>
+<body class="bg-white text-neutral-900 dark:bg-[#0f0f0f] dark:text-[#f1f1f1] min-h-screen flex flex-col overflow-x-hidden transition-colors duration-200">
+
+  <!-- Top Header (YouTube Mobile Style) -->
+  <header class="sticky top-0 z-30 bg-white/95 dark:bg-[#0f0f0f]/95 backdrop-blur-md border-b border-neutral-200 dark:border-[#272727] safe-pt">
+    <div class="max-w-5xl mx-auto px-3 sm:px-5 h-14 flex items-center justify-between gap-2">
+      <button id="brandBtn" type="button" class="flex items-center gap-2.5 text-left focus:outline-none">
+        <div class="w-8 h-6 bg-[#ff0000] rounded-lg flex items-center justify-center shadow-sm shrink-0">
+          <svg viewBox="0 0 24 24" class="w-4 h-4 fill-white" aria-hidden="true">
+            <path d="M8 5v14l11-7z"></path>
+          </svg>
+        </div>
+        <div class="leading-tight">
+          <span class="font-bold text-base tracking-tight block">Khokan Baba</span>
+          <span class="text-[11px] text-neutral-500 dark:text-[#aaaaaa] block -mt-0.5">Official Yoga Channel</span>
+        </div>
+      </button>
+
+      <div class="flex items-center gap-1.5 sm:gap-2">
+        <button id="searchToggleBtn" type="button" aria-label="Search videos" class="p-2 rounded-full hover:bg-neutral-100 dark:hover:bg-[#272727] transition-colors">
+          <i data-lucide="search" class="w-5 h-5"></i>
+        </button>
+        <button id="savedFilterBtn" type="button" aria-label="Saved videos" class="relative p-2 rounded-full hover:bg-neutral-100 dark:hover:bg-[#272727] transition-colors">
+          <i data-lucide="bookmark" class="w-5 h-5"></i>
+          <span id="savedBadge" class="hidden absolute top-1 right-1 w-4 h-4 text-[10px] font-bold bg-[#ff0000] text-white rounded-full flex items-center justify-center">0</span>
+        </button>
+        <button id="themeToggleBtn" type="button" aria-label="Toggle theme" class="p-2 rounded-full hover:bg-neutral-100 dark:hover:bg-[#272727] transition-colors">
+          <i id="themeIcon" data-lucide="sun" class="w-5 h-5"></i>
+        </button>
+        <a href="https://www.youtube.com/c/YogacharyaKhokanBaba?sub_confirmation=1" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center gap-1.5 bg-[#ff0000] hover:bg-[#cc0000] text-white text-xs font-semibold px-3.5 py-2 rounded-full transition-colors">
+          <span>Subscribe</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Expandable Search Bar -->
+    <div id="searchBarWrap" class="hidden border-t border-neutral-200 dark:border-[#272727] bg-white dark:bg-[#0f0f0f]">
+      <div class="max-w-5xl mx-auto px-3 sm:px-5 py-2.5 flex items-center gap-2">
+        <div class="relative flex-1">
+          <i data-lucide="search" class="w-4 h-4 text-neutral-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+          <input id="searchInput" type="search" placeholder="Search yoga asanas, pranayama, sciatica, diabetes..." class="w-full bg-neutral-100 dark:bg-[#272727] text-sm rounded-full pl-10 pr-9 py-2 focus:outline-none focus:ring-2 focus:ring-[#ff0000]" autocomplete="off">
+          <button id="clearSearchBtn" type="button" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 p-1 rounded-full hover:bg-neutral-200 dark:hover:bg-[#3f3f3f]" aria-label="Clear search">
+            <i data-lucide="x" class="w-3.5 h-3.5"></i>
+          </button>
+        </div>
+        <button id="closeSearchBtn" type="button" class="text-xs font-medium px-2.5 py-2 text-neutral-600 dark:text-[#aaaaaa] hover:text-neutral-900 dark:hover:text-white">
+          Cancel
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Area -->
+  <main id="mainContent" class="flex-1 max-w-5xl w-full mx-auto pb-24">
+    <!-- Rendered dynamically by JS -->
+  </main>
+
+  <!-- Bottom Navigation Bar (Home, Videos, Playlists, About) -->
+  <nav aria-label="Primary Navigation" class="fixed bottom-0 inset-x-0 z-30 bg-white/95 dark:bg-[#0f0f0f]/95 backdrop-blur-md border-t border-neutral-200 dark:border-[#272727] safe-pb">
+    <div class="max-w-5xl mx-auto grid grid-cols-4 h-14">
+      <button type="button" data-tab="home" class="nav-btn flex flex-col items-center justify-center gap-0.5 text-[11px] font-medium transition-colors">
+        <i data-lucide="home" class="w-5 h-5"></i>
+        <span>Home</span>
+      </button>
+      <button type="button" data-tab="videos" class="nav-btn flex flex-col items-center justify-center gap-0.5 text-[11px] font-medium transition-colors">
+        <i data-lucide="play-square" class="w-5 h-5"></i>
+        <span>Videos</span>
+      </button>
+      <button type="button" data-tab="playlists" class="nav-btn flex flex-col items-center justify-center gap-0.5 text-[11px] font-medium transition-colors">
+        <i data-lucide="list-video" class="w-5 h-5"></i>
+        <span>Playlists</span>
+      </button>
+      <button type="button" data-tab="about" class="nav-btn flex flex-col items-center justify-center gap-0.5 text-[11px] font-medium transition-colors">
+        <i data-lucide="info" class="w-5 h-5"></i>
+        <span>About</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- In-App YouTube Player Overlay (Watch Screen) -->
+  <div id="playerModal" class="hidden fixed inset-0 z-50 bg-white dark:bg-[#0f0f0f] flex flex-col overflow-hidden safe-pt">
+    <!-- Top Mini Bar -->
+    <div class="flex items-center justify-between px-3 py-2 border-b border-neutral-200 dark:border-[#272727] shrink-0">
+      <button id="closePlayerBtn" type="button" class="inline-flex items-center gap-1.5 text-sm font-medium px-2.5 py-1.5 rounded-full hover:bg-neutral-100 dark:hover:bg-[#272727]">
+        <i data-lucide="chevron-down" class="w-5 h-5"></i>
+        <span>Back to App</span>
+      </button>
+      <span id="playerModeBadge" class="text-xs font-medium px-2.5 py-1 rounded-full bg-neutral-100 dark:bg-[#272727] text-neutral-600 dark:text-[#aaaaaa]">YouTube Player</span>
+    </div>
+
+    <!-- Sticky 16:9 YouTube Embed Container -->
+    <div class="w-full max-w-4xl mx-auto bg-black shrink-0">
+      <div class="relative w-full aspect-video bg-black">
+        <div id="ytPlayerMount" class="w-full h-full"></div>
+      </div>
+    </div>
+
+    <!-- Scrollable Watch Details & Up Next -->
+    <div id="playerDetailsScroll" class="flex-1 overflow-y-auto max-w-4xl w-full mx-auto px-4 py-4 space-y-4 safe-pb">
+      <!-- Populated dynamically -->
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="hidden fixed bottom-20 left-1/2 -translate-x-1/2 z-50 bg-neutral-900 dark:bg-white text-white dark:text-neutral-900 text-xs font-medium px-4 py-2.5 rounded-full shadow-lg transition-opacity duration-200"></div>
+
+  <!-- YouTube IFrame Player API -->
+  <script src="https://www.youtube.com/iframe_api"></script>
+
+  <script>
+    // =========================================================================
+    // GROUNDED CHANNEL DATA — Yogacharya Khokan Baba (@YogacharyaKhokanBaba)
+    // =========================================================================
+    const CHANNEL = {
+      id: 'UCC-511Zs-Bpf1wadBIHJ9QA',
+      name: 'Yogacharya Khokan Baba',
+      handle: '@YogacharyaKhokanBaba',
+      url: 'https://www.youtube.com/c/YogacharyaKhokanBaba',
+      subscribeUrl: 'https://www.youtube.com/c/YogacharyaKhokanBaba?sub_confirmation=1',
+      subscribers: '13.5K subscribers',
+      videoCount: '99 videos',
+      avatarUrl: 'https://yt3.ggpht.com/jOD7Nj3QUhYfeAy4UC_QYLE3cwBKLAOhr5xzdPanZ7pgw13aWgPBYNErb9XDDUrTRFb74z8jGw=s88-c-k-c0x00ffffff-no-rj',
+      tagline: 'National Yoga Champion (1983) & N.I.S. Certified Yoga Guru practicing since 1972.',
+      bio: 'Yogacharya Khokan Baba, N.I.S. is an iconic Yoga Guru who has been practicing Yoga since 1972. He completed a First Class Certificate Course in Yoga from the Netaji Subhash National Institute of Sports, Patiala in 1985 and has served as a National Coach cum Judge under the Federation of Indian Yoga Training and Research Association since 1985.',
+      achievements: [
+        'National Yoga Champion in 1983 (participated in National Yoga Championships 10 times)',
+        '2nd Position at the North-East Yoga Championship in 1984',
+        '6th Position at the World Yoga Championship held at Pondicherry in 1989',
+        'First Class Certificate Course in Yoga — Netaji Subhash National Institute of Sports (N.I.S.), Patiala (1985)'
+      ],
+      books: [
+        { title: 'Yoga Bole Shatayu Labher Upay', lang: 'Bengali', year: '1984' },
+        { title: 'Saru Lora Suwalir Yoga Aru Sikhaya', lang: 'Assamese', year: '1987' },
+        { title: 'Saral Yoga Byayam Aru Swasthya', lang: 'Bengali', year: '1987' },
+        { title: 'Sachitra Yoga Byayam', lang: 'Assamese', year: '1994' }
+      ],
+      socialLinks: [
+        { label: 'YouTube Channel', url: 'https://www.youtube.com/c/YogacharyaKhokanBaba', icon: 'youtube' },
+        { label: 'Official Website', url: 'https://yogacharyakhokanbaba.wordpress.com/', icon: 'globe' },
+        { label: 'Facebook', url: 'https://www.facebook.com/khokansahaa', icon: 'facebook' },
+        { label: 'Instagram', url: 'https://www.instagram.com/yogacharyakhokanbaba', icon: 'instagram' }
+      ]
+    };
+
+    const PLAYLISTS = [
+      {
+        id: 'PLkz--QrFWzbiDVcATQyGCMGVOvqIZGBcc',
+        title: 'রোগ অনুযায়ী যোগা | Yoga for Health & Common Health Problems',
+        description: 'Yoga, Pranayama and Kriyas for Knee Pain, Back Pain, Neck Pain, Sciatica, Diabetes, Fatty Liver, Kidney Health, Prostate Health, Nerve Health, Sinus, Gas & Acidity.',
+        coverVideoId: 'Q3BF2aLpHmQ',
+        countLabel: 'Health & Therapy'
+      },
+      {
+        id: 'PLkz--QrFWzbjF6jiHvt6CWtE5JCSBbfNE',
+        title: 'বাংলা যোগা ভিডিও | Yoga Asanas, Exercises & Yoga for Beginners',
+        description: 'Comprehensive Bengali Yoga playlist featuring Yoga Asanas, beginner-friendly exercises, therapeutic yoga, and daily wellness routines.',
+        coverVideoId: '5XLFznhXbUU',
+        countLabel: 'Bengali Series'
+      },
+      {
+        id: 'PLkz--QrFWzbi7mAzKPjqGUDOQDJ-p_SR0',
+        title: 'প্রাণায়াম ও শ্বাসের ব্যায়াম | Pranayama & Breathing Exercises',
+        description: 'Pranayama and breathing techniques including Bhramari, Bhastrika, Kapalbhati, Sheetali, Ujjayi, and Surya Bheda Pranayama.',
+        coverVideoId: 'Zr-PZ8wVI2k',
+        countLabel: 'Pranayama'
+      },
+      {
+        id: 'PLkz--QrFWzbgIMdl8yH5unil0CzeDYdoU',
+        title: 'সহজ যোগা ভিডিও | Daily Yoga, Yoga Asanas & Wellness',
+        description: 'Simple daily yoga practices, flexibility and mobility routines, and beginner-friendly wellness exercises.',
+        coverVideoId: 'wbIrjSb4Hs4',
+        countLabel: 'Daily Wellness'
+      },
+      {
+        id: 'PLkz--QrFWzbjHmOcV-XEYWXSp5DZRJ-FF',
+        title: 'ষট্কর্ম ও যোগক্রিয়া | Shatkarma, Kriya & Yogic Cleansing',
+        description: 'Ancient Hatha Yoga cleansing practices (Shatkarma) including Basti Kriya, Jal Neti, and Agnisara Dhauti.',
+        coverVideoId: '9-QuU9twcAQ',
+        countLabel: 'Shatkarma & Kriya'
+      },
+      {
+        id: 'PLkz--QrFWzbgE_Zia1SMeYoFL3aMlVQ-9',
+        title: 'যোগা Shorts | Yoga Tips, Exercises & Health Tips',
+        description: 'Quick 1-minute Yoga Shorts, daily posture tips, and fast breathing exercises for busy schedules.',
+        coverVideoId: 'qmdTlUtGDdo',
+        countLabel: 'Shorts'
+      }
+    ];
+
+    const VIDEOS = [
+      {
+        id: '6JXSjiaeieU',
+        title: 'Introduction of Yogacharya Khokan Baba, N.I.S. | Since 1972 | National Yoga Champion 1983',
+        category: 'documentary',
+        duration: '5:12',
+        durationSec: 312,
+        views: 'Featured',
+        badge: 'Channel Intro',
+        description: 'Official introduction to Yogacharya Khokan Baba, N.I.S., National Yoga Champion (1983) and International Yoga exponent practicing Yoga since 1972.',
+        chapters: []
+      },
+      {
+        id: 'eqQALbx6aOI',
+        title: 'উচ্চ রক্তচাপ নিয়ে চিন্তিত? | High BP Yoga & Pranayama',
+        category: 'pranayama',
+        duration: '9:29',
+        durationSec: 569,
+        views: 'Latest',
+        badge: 'High BP',
+        description: 'Learn Agnisar Dhauti, Sahaj Agnisar Dhauti, two gentle Pranayama practices, Shavasana, and Walking Pranayama to support relaxation and blood pressure wellness.',
+        chapters: [
+          { time: 0, label: '0:00 High Blood Pressure Intro' },
+          { time: 54, label: '0:54 Diet Rules for High BP' },
+          { time: 193, label: '3:13 Agnisar Dhauti' },
+          { time: 236, label: '3:56 Sahaj Agnisar Dhauti' },
+          { time: 298, label: '4:58 1st Pranayama' },
+          { time: 344, label: '5:44 2nd Pranayama' },
+          { time: 423, label: '7:03 Shavasana' },
+          { time: 469, label: '7:49 Walking Pranayama' }
+        ]
+      },
+      {
+        id: 'Pda7GEqdXkE',
+        title: 'কোষ্ঠকাঠিন্যে কষ্ট পাচ্ছেন? ৫টি যোগব্যায়ামে মিলবে স্বস্তি | Yoga for Constipation',
+        category: 'health',
+        duration: '7:25',
+        durationSec: 445,
+        views: '8.1K views',
+        badge: 'Digestion',
+        description: '5 practical Yoga Kriyas including Upavistha Pawanmuktasana and Setu Bandhasana to support digestive health and constipation relief.',
+        chapters: [
+          { time: 0, label: '0:00 Intro' },
+          { time: 60, label: '1:00 Diet & Routine' },
+          { time: 101, label: '1:41 1st Kriya' },
+          { time: 160, label: '2:40 Upavistha Pawanmuktasana' },
+          { time: 224, label: '3:44 Setu Bandhasana' },
+          { time: 294, label: '4:54 Stool Exercise' },
+          { time: 340, label: '5:40 Abdominal Massage' }
+        ]
+      },
+      {
+        id: 'Q3BF2aLpHmQ',
+        title: 'How to Cure Diabetes with Yoga | in Bengali | ডায়বেটিসের জন্য যোগব্যায়াম | Yoga for Diabetes',
+        category: 'health',
+        duration: '16:57',
+        durationSec: 1017,
+        views: '183K views',
+        badge: 'Most Popular',
+        description: 'Detailed Bengali guide explaining diabetes and demonstrating Mandukasana, Janusirsasana, and Agnisara Dhauti.',
+        chapters: [
+          { time: 0, label: '0:00 Intro' },
+          { time: 214, label: '3:34 How Yoga Helps' },
+          { time: 342, label: '5:42 How to do Mandukasana' },
+          { time: 574, label: '9:34 How to do Janusirsasana' },
+          { time: 708, label: '11:48 How to do Agnisara Dhauti' },
+          { time: 898, label: '14:58 Diet Tips' }
+        ]
+      },
+      {
+        id: '3g75hVqdHCY',
+        title: 'প্রোস্টেট সুস্থ রাখতে ৪টি কার্যকর যোগা | 4 Best Yoga Asanas for Prostate Health | Bangla',
+        category: 'health',
+        duration: '5:49',
+        durationSec: 349,
+        views: '127K views',
+        badge: 'Popular',
+        description: '4 beginner-friendly yoga kriyas in Bengali designed to support pelvic flexibility, circulation, and prostate wellness.',
+        chapters: [
+          { time: 0, label: '0:00 Prostate Gland Overview' },
+          { time: 140, label: '2:20 1st Yoga Kriya' },
+          { time: 166, label: '2:46 2nd Yoga Kriya' },
+          { time: 193, label: '3:13 3rd Yoga Kriya' },
+          { time: 238, label: '3:58 4th Yoga Kriya' },
+          { time: 272, label: '4:32 Practice Frequency' }
+        ]
+      },
+      {
+        id: '8IhZPvW4F2U',
+        title: 'হার্ট সুস্থ ও শক্তিশালী রাখার ৩টি সহজ প্রাণায়াম | 3 Pranayama for a Healthy Heart',
+        category: 'pranayama',
+        duration: '4:04',
+        durationSec: 244,
+        views: '38K views',
+        badge: 'Heart Care',
+        description: '3 simple Pranayama techniques including Udghaat Kriya to support cardiovascular wellness and breathing strength.',
+        chapters: [
+          { time: 0, label: '0:00 Intro to Heart Health' },
+          { time: 34, label: '0:34 Pranayama 1' },
+          { time: 69, label: '1:09 How Your Heart Works' },
+          { time: 111, label: '1:51 Udghaat Kriya' },
+          { time: 173, label: '2:53 Final Exercise' }
+        ]
+      },
+      {
+        id: '5XLFznhXbUU',
+        title: 'কোমরের ব্যথা কমাতে ৩টি যোগাসন | Lower Back Pain Relief Yoga',
+        category: 'health',
+        duration: '7:05',
+        durationSec: 425,
+        views: '30K views',
+        badge: 'Back Pain',
+        description: 'Step-by-step demonstration of Bhujangasana, Salabhasana, and Ardha Ustrasana for lower back pain relief.',
+        chapters: [
+          { time: 0, label: '0:00 Intro' },
+          { time: 61, label: '1:01 Bhujangasana' },
+          { time: 145, label: '2:25 Salabhasana' },
+          { time: 252, label: '4:12 Ardha Ustrasana' },
+          { time: 330, label: '5:30 Benefits & Conclusion' }
+        ]
+      },
+      {
+        id: 'Vu5iglwSIlw',
+        title: 'ফুসফুস সুস্থ রাখতে ৩টি সহজ প্রাণায়াম | Best Pranayama for Healthy Lungs',
+        category: 'pranayama',
+        duration: '8:46',
+        durationSec: 526,
+        views: 'Respiratory',
+        badge: 'Lungs',
+        description: 'Learn Sahaj Pranayama, Surya Bheda Pranayama, and Vajrasana seated breathing for healthy lungs and oxygen flow.',
+        chapters: [
+          { time: 0, label: '0:00 Intro' },
+          { time: 33, label: '0:33 Sahaj Pranayama' },
+          { time: 99, label: '1:39 Surya Bheda Pranayama' },
+          { time: 268, label: '4:28 Lung Function' },
+          { time: 395, label: '6:35 Vajrasana Breathing' }
+        ]
+      },
+      {
+        id: 'vNruCici8Mg',
+        title: 'পেটের সমস্যা? মাত্র ৩টি যোগাসনেই আরাম | Yoga for Stomach Problems',
+        category: 'health',
+        duration: '4:04',
+        durationSec: 244,
+        views: 'Digestion',
+        badge: 'Stomach',
+        description: '3 easy yoga postures at home — Bhujangasana, Pavanamuktasana, and Ardha Kurmasana — for digestive wellness.',
+        chapters: [
+          { time: 0, label: '0:00 Intro' },
+          { time: 40, label: '0:40 Bhujangasana' },
+          { time: 90, label: '1:30 Pavanamuktasana' },
+          { time: 158, label: '2:38 Ardha Kurmasana' }
+        ]
+      },
+      {
+        id: '0-ZO6JPzS5g',
+        title: 'Fatty Liver? ৫টি সহজ ক্রিয়া | Yoga for Fatty Liver',
+        category: 'health',
+        duration: '5:59',
+        durationSec: 359,
+        views: '3.6K views',
+        badge: 'Liver Care',
+        description: '5 simple yoga kriyas including Agnisara Dhauti along with clear guidance on liver functions and fatty liver stages.',
+        chapters: [
+          { time: 0, label: '0:00 Intro' },
+          { time: 26, label: '0:26 Kriya 1' },
+          { time: 53, label: '0:53 Kriya 2' },
+          { time: 107, label: '1:47 Kriya 3' },
+          { time: 158, label: '2:38 Kriya 4' },
+          { time: 211, label: '3:31 Kriya 5' },
+          { time: 259, label: '4:19 Liver Functions' }
+        ]
+      },
+      {
+        id: 'gtT0mYjfMhs',
+        title: '৩ মিনিটে Sciatica ব্যথা কমানোর ম্যাজিক উপায় | 3 Min Yoga for Sciatica Pain Relief',
+        category: 'health',
+        duration: '3:06',
+        durationSec: 186,
+        views: 'Sciatica',
+        badge: '3-Min Routine',
+        description: 'Quick 3-minute yoga stretches to help ease sciatic nerve discomfort and lower back tightness at home.',
+        chapters: [
+          { time: 0, label: '0:00 Intro' },
+          { time: 62, label: '1:02 1st Step' },
+          { time: 110, label: '1:50 2nd Step' },
+          { time: 140, label: '2:20 Precautions' }
+        ]
+      },
+      {
+        id: 'clH7qMgjLZ8',
+        title: 'কিডনি ভালো রাখতে ৫টি যোগাসন | Yoga for Kidney Health',
+        category: 'health',
+        duration: '5:25',
+        durationSec: 325,
+        views: 'Kidney Care',
+        badge: '5 Asanas',
+        description: '5 accessible yoga kriyas demonstrated step by step in Bengali to support kidney wellness.',
+        chapters: [
+          { time: 0, label: '0:00 Intro' },
+          { time: 69, label: '1:09 1st Kriya' },
+          { time: 130, label: '2:10 2nd Kriya' },
+          { time: 189, label: '3:09 3rd Kriya' },
+          { time: 225, label: '3:45 4th Kriya' },
+          { time: 265, label: '4:25 5th Kriya' }
+        ]
+      },
+      {
+        id: '0K3bVIP2KM4',
+        title: '3 Min Yoga for Neck Pain Relief | ঘাড় ব্যথা কমানোর সহজ ব্যায়াম',
+        category: 'daily',
+        duration: '4:05',
+        durationSec: 245,
+        views: 'Neck Care',
+        badge: 'Office Yoga',
+        description: 'Simple 3-minute neck and shoulder stretches for computer workers and anyone experiencing text neck.',
+        chapters: [
+          { time: 0, label: '0:00 Intro' },
+          { time: 20, label: '0:20 Common Causes' },
+          { time: 92, label: '1:32 1st Kriya' },
+          { time: 160, label: '2:40 2nd Kriya' }
+        ]
+      },
+      {
+        id: 'ddvKAGP4LWc',
+        title: 'সাইনাস ও নাক বন্ধ? এই ২টি Kriya করুন | Sinus Relief | Jal Neti',
+        category: 'health',
+        duration: '2:44',
+        durationSec: 164,
+        views: 'Sinus',
+        badge: 'Jal Neti',
+        description: 'How to perform Jal Neti Kriya and Utghaat Kriya safely for sinus comfort and clearer nasal breathing.',
+        chapters: [
+          { time: 0, label: '0:00 Intro' },
+          { time: 41, label: '0:41 Jal Neti Kriya' },
+          { time: 104, label: '1:44 Utghaat Kriya' }
+        ]
+      },
+      {
+        id: '_k83M0QB87I',
+        title: '১০০ বছর সুস্থ থাকার গোপন সূত্র? | Kumbhaka Pranayama',
+        category: 'pranayama',
+        duration: '6:00',
+        durationSec: 360,
+        views: 'Longevity',
+        badge: 'Kumbhaka',
+        description: 'Understanding breath retention (Kumbhaka Pranayama) from beginner to advanced levels for vitality and calm.',
+        chapters: [
+          { time: 0, label: '0:00 Intro' },
+          { time: 60, label: '1:00 Benefits of Kumbhak' },
+          { time: 145, label: '2:25 How to Practice' }
+        ]
+      },
+      {
+        id: 'zSKolNE6s50',
+        title: 'Simple And Easy Exercises for Senior Citizens | Yogacharya Khokan Baba',
+        category: 'daily',
+        duration: '12:55',
+        durationSec: 775,
+        views: 'Seniors',
+        badge: 'Senior Care',
+        description: 'Gentle joint mobility and easy daily exercises specially designed for senior citizens.',
+        chapters: []
+      },
+      {
+        id: 'GPJWkVjugNI',
+        title: '5 Most Effective Yogasanas for Youngsters | From 15 - 30 Years | Yogacharya Khokan Baba',
+        category: 'daily',
+        duration: '15:16',
+        durationSec: 916,
+        views: 'Youth',
+        badge: 'Ages 15–30',
+        description: 'Ardha Matsyendrasana, Sarvangasana, Matsyasana, Halasana, and Sasangasana explained for young adults.',
+        chapters: [
+          { time: 0, label: '0:00 Intro' },
+          { time: 152, label: '2:32 Ardha Matsyendrasana' },
+          { time: 249, label: '4:09 Sarvangasana' },
+          { time: 357, label: '5:57 Matsyasana' },
+          { time: 451, label: '7:31 Halasana' },
+          { time: 513, label: '8:33 Sasangasana' }
+        ]
+      },
+      {
+        id: 'UiYEKkYJczU',
+        title: 'শরীর ও মন ভালো রাখার সহজ উপায় | Easy way to keep your body and mind healthy | Yoga Videos in Bengali',
+        category: 'daily',
+        duration: '6:34',
+        durationSec: 394,
+        views: '10K views',
+        badge: 'Mind & Body',
+        description: 'Practical Bengali yoga routine to keep both body and mind balanced and energetic.',
+        chapters: []
+      },
+      {
+        id: 'Zr-PZ8wVI2k',
+        title: 'उज्जायी प्राणायाम के फायदे | Benefits of Ujjayi Pranayama | Yogacharya Khokan Baba',
+        category: 'pranayama',
+        duration: '7:23',
+        durationSec: 443,
+        views: '4.2K views',
+        badge: 'Hindi',
+        description: 'Benefits and technique of Ujjayi Pranayama in Hindi for heart, lungs, memory, and digestion.',
+        chapters: []
+      },
+      {
+        id: 'wbIrjSb4Hs4',
+        title: 'Yoga for Cervical Spondylosis | Easy Yoga for All | Yogacharya Khokan Baba',
+        category: 'health',
+        duration: '7:08',
+        durationSec: 428,
+        views: '5.3K views',
+        badge: 'Cervical',
+        description: 'Gentle yoga techniques to manage cervical spondylosis and upper spine stiffness.',
+        chapters: []
+      },
+      {
+        id: 'UyCbbjsYMVQ',
+        title: 'KHOJ - A Search Towards Yoga | Yogacharya Khokan Baba | Documentary Film | 2005',
+        category: 'documentary',
+        duration: '1:04:22',
+        durationSec: 3862,
+        views: '6.5K views',
+        badge: 'Full Film (2005)',
+        description: 'Full-length 2005 documentary film "KHOJ - A Search Towards Yoga" directed by Yogacharya Khokan Baba.',
+        chapters: []
+      },
+      // Shorts
+      {
+        id: 'qmdTlUtGDdo',
+        title: 'Boost Memory & Focus in 2 Mins! (For Students & Senior Citizens)',
+        category: 'shorts',
+        duration: '1:16',
+        durationSec: 76,
+        views: 'Short',
+        badge: 'Short',
+        description: '2 simple Pranayama techniques to naturally boost memory power and concentration.',
+        chapters: []
+      },
+      {
+        id: 'KJNuUJPwA8Q',
+        title: 'Sciatica Pain? Try These Yoga Exercises #sciaticarelief #yogatips',
+        category: 'shorts',
+        duration: '1:31',
+        durationSec: 91,
+        views: 'Short',
+        badge: 'Short',
+        description: 'Quick yoga stretches for sciatica nerve pain relief at home.',
+        chapters: []
+      },
+      {
+        id: 'Ww1MUP3BXFM',
+        title: 'কিডনি সুস্থ রাখতে ২ যোগক্রিয়া | Kidney Health Yoga',
+        category: 'shorts',
+        duration: '0:57',
+        durationSec: 57,
+        views: 'Short',
+        badge: 'Short',
+        description: '2 quick yoga kriyas for kidney wellness in under a minute.',
+        chapters: []
+      },
+      {
+        id: 'vz21E1aATUQ',
+        title: 'Magical Relief From Gas | #shorts #yoga #YKBabaShorts',
+        category: 'shorts',
+        duration: '0:57',
+        durationSec: 57,
+        views: 'Short',
+        badge: 'Short',
+        description: 'Fast yoga technique for gas and acidity relief.',
+        chapters: []
+      },
+      {
+        id: '6RHx3ZFMnPo',
+        title: 'How to do Bhujangasana | #shorts #bhujangasana #YKBabaShorts',
+        category: 'shorts',
+        duration: '0:56',
+        durationSec: 56,
+        views: 'Short',
+        badge: 'Short',
+        description: 'Quick posture guide for Bhujangasana (Cobra Pose) for lower back support.',
+        chapters: []
+      },
+      {
+        id: 'muWGivLLfbE',
+        title: 'পেট ফাঁপা ও গ্যাস? সকালে এই ২ ক্রিয়া করুন | Yoga for Gas & Bloating',
+        category: 'shorts',
+        duration: '0:50',
+        durationSec: 50,
+        views: 'Short',
+        badge: 'Short',
+        description: 'Morning Pavanmuktasana & Agnisar Kriya for gas and bloating.',
+        chapters: []
+      }
+    ];
+
+    // =========================================================================
+    // APP STATE
+    // =========================================================================
+    const state = {
+      activeTab: 'home',
+      activeCategory: 'all',
+      searchQuery: '',
+      onlySaved: false,
+      homeFilter: 'popular',
+      sortBy: 'featured',
+      theme: 'dark',
+      savedIds: [],
+      player: {
+        isOpen: false,
+        mode: 'video', // 'video' | 'playlist'
+        videoId: null,
+        playlistId: null,
+        descExpanded: false
+      }
+    };
+
+    let ytPlayerInstance = null;
+    let ytApiReady = false;
+
+    window.onYouTubeIframeAPIReady = function () {
+      ytApiReady = true;
+      if (state.player.isOpen) {
+        mountYouTubePlayer();
+      }
+    };
+
+    // Safe localStorage helpers
+    function loadPrefs() {
+      try {
+        const savedTheme = localStorage.getItem('ykb_theme');
+        if (savedTheme === 'light' || savedTheme === 'dark') {
+          state.theme = savedTheme;
+        }
+        const saved = localStorage.getItem('ykb_saved');
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed)) state.savedIds = parsed;
+        }
+      } catch (e) {}
+    }
+
+    function savePrefs() {
+      try {
+        localStorage.setItem('ykb_theme', state.theme);
+        localStorage.setItem('ykb_saved', JSON.stringify(state.savedIds));
+      } catch (e) {}
+    }
+
+    function applyTheme() {
+      const root = document.documentElement;
+      if (state.theme === 'dark') {
+        root.classList.add('dark');
+      } else {
+        root.classList.remove('dark');
+      }
+      const themeIcon = document.getElementById('themeIcon');
+      if (themeIcon) {
+        themeIcon.setAttribute('data-lucide', state.theme === 'dark' ? 'sun' : 'moon');
+      }
+      const metaTheme = document.querySelector('meta[name="theme-color"]');
+      if (metaTheme) {
+        metaTheme.setAttribute('content', state.theme === 'dark' ? '#0f0f0f' : '#ffffff');
+      }
+    }
+
+    function thumbUrl(videoId) {
+      return `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`;
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.remove('hidden');
+      clearTimeout(toast._timer);
+      toast._timer = setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 2400);
+    }
+
+    function toggleSaveVideo(videoId) {
+      const idx = state.savedIds.indexOf(videoId);
+      if (idx === -1) {
+        state.savedIds.push(videoId);
+        showToast('Saved to bookmarks');
+      } else {
+        state.savedIds.splice(idx, 1);
+        showToast('Removed from bookmarks');
+      }
+      savePrefs();
+      updateSavedBadge();
+      render();
+      if (state.player.isOpen) renderPlayerDetails();
+    }
+
+    function updateSavedBadge() {
+      const badge = document.getElementById('savedBadge');
+      const btn = document.getElementById('savedFilterBtn');
+      if (state.savedIds.length > 0) {
+        badge.textContent = String(state.savedIds.length);
+        badge.classList.remove('hidden');
+      } else {
+        badge.classList.add('hidden');
+      }
+      if (state.onlySaved) {
+        btn.classList.add('text-[#ff0000]');
+      } else {
+        btn.classList.remove('text-[#ff0000]');
+      }
+    }
+
+    // =========================================================================
+    // IN-APP YOUTUBE PLAYER (Counts Official YouTube Views)
+    // =========================================================================
+    function openVideo(videoId) {
+      state.player.isOpen = true;
+      state.player.mode = 'video';
+      state.player.videoId = videoId;
+      state.player.playlistId = null;
+      state.player.descExpanded = false;
+      document.getElementById('playerModal').classList.remove('hidden');
+      document.body.classList.add('overflow-hidden');
+      document.getElementById('playerModeBadge').textContent = 'YouTube Player';
+      mountYouTubePlayer();
+      renderPlayerDetails();
+    }
+
+    function openPlaylist(playlistId) {
+      state.player.isOpen = true;
+      state.player.mode = 'playlist';
+      state.player.playlistId = playlistId;
+      state.player.videoId = null;
+      state.player.descExpanded = false;
+      document.getElementById('playerModal').classList.remove('hidden');
+      document.body.classList.add('overflow-hidden');
+      document.getElementById('playerModeBadge').textContent = 'YouTube Playlist';
+      mountYouTubePlayer();
+      renderPlayerDetails();
+    }
+
+    function closePlayer() {
+      state.player.isOpen = false;
+      document.getElementById('playerModal').classList.add('hidden');
+      document.body.classList.remove('overflow-hidden');
+      if (ytPlayerInstance && typeof ytPlayerInstance.destroy === 'function') {
+        try { ytPlayerInstance.destroy(); } catch (e) {}
+        ytPlayerInstance = null;
+      }
+      const mount = document.getElementById('ytPlayerMount');
+      if (mount) mount.innerHTML = '';
+    }
+
+    function handlePlayerError() {
+      const mount = document.getElementById('ytPlayerMount');
+      if (!mount) return;
+      const ytUrl = state.player.mode === 'playlist'
+        ? `https://www.youtube.com/playlist?list=${encodeURIComponent(state.player.playlistId)}`
+        : `https://www.youtube.com/watch?v=${encodeURIComponent(state.player.videoId)}`;
+      const thumb = state.player.mode === 'video' ? thumbUrl(state.player.videoId) : '';
+      mount.innerHTML = `
+        <div class="relative w-full h-full bg-neutral-900 flex flex-col items-center justify-center text-center p-4 text-white">
+          ${thumb ? `<img src="${thumb}" alt="" class="absolute inset-0 w-full h-full object-cover opacity-25">` : ''}
+          <div class="relative z-10 max-w-sm space-y-3">
+            <p class="text-sm font-semibold">Player blocked by preview environment</p>
+            <p class="text-xs text-neutral-300">Once hosted on GitHub Pages (HTTPS), this video plays directly inside the app. You can also open it directly on YouTube now:</p>
+            <a href="${ytUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-[#ff0000] hover:bg-[#cc0000] text-white text-xs font-semibold px-4 py-2.5 rounded-full transition-colors">
+              <span>Watch on YouTube</span>
+            </a>
+          </div>
+        </div>
+      `;
+    }
+
+    function mountYouTubePlayer() {
+      const mount = document.getElementById('ytPlayerMount');
+      if (!mount) return;
+      if (ytPlayerInstance && typeof ytPlayerInstance.destroy === 'function') {
+        try { ytPlayerInstance.destroy(); } catch (e) {}
+        ytPlayerInstance = null;
+      }
+
+      const originParam = (location.protocol === 'https:' || location.protocol === 'http:')
+        ? `&origin=${encodeURIComponent(location.origin)}`
+        : '';
+
+      const src = state.player.mode === 'playlist'
+        ? `https://www.youtube.com/embed/videoseries?list=${encodeURIComponent(state.player.playlistId)}&autoplay=1&playsinline=1&rel=0&enablejsapi=1${originParam}`
+        : `https://www.youtube.com/embed/${encodeURIComponent(state.player.videoId)}?autoplay=1&playsinline=1&rel=0&enablejsapi=1${originParam}`;
+
+      mount.innerHTML = `<iframe id="ytInnerPlayer" class="w-full h-full border-0" src="${src}" title="YouTube video player" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>`;
+
+      if (ytApiReady && window.YT && window.YT.Player) {
+        try {
+          ytPlayerInstance = new YT.Player('ytInnerPlayer', {
+            events: {
+              onError: handlePlayerError
+            }
+          });
+        } catch (e) {}
+      }
+    }
+
+    function seekToChapter(seconds) {
+      if (ytPlayerInstance && typeof ytPlayerInstance.seekTo === 'function') {
+        ytPlayerInstance.seekTo(seconds, true);
+        if (typeof ytPlayerInstance.playVideo === 'function') {
+          ytPlayerInstance.playVideo();
+        }
+        showToast('Jumped to chapter');
+      } else {
+        const mount = document.getElementById('ytPlayerMount');
+        if (mount && state.player.videoId) {
+          const originParam = (location.protocol === 'https:' || location.protocol === 'http:')
+            ? `&origin=${encodeURIComponent(location.origin)}`
+            : '';
+          mount.innerHTML = `<iframe id="ytInnerPlayer" class="w-full h-full border-0" src="https://www.youtube.com/embed/${encodeURIComponent(state.player.videoId)}?start=${seconds}&autoplay=1&playsinline=1&rel=0&enablejsapi=1${originParam}" title="YouTube video player" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>`;
+        }
+      }
+    }
+
+    function shareItem(title, url) {
+      if (navigator.share) {
+        navigator.share({ title, url }).catch(() => {});
+        return;
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(() => showToast('Link copied to clipboard')).catch(() => fallbackCopy(url));
+      } else {
+        fallbackCopy(url);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('Link copied to clipboard');
+      } catch (e) {
+        showToast('Copy failed');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function renderPlayerDetails() {
+      const container = document.getElementById('playerDetailsScroll');
+      if (!container) return;
+
+      if (state.player.mode === 'playlist') {
+        const pl = PLAYLISTS.find(p => p.id === state.player.playlistId);
+        if (!pl) return;
+        const plUrl = `https://www.youtube.com/playlist?list=${pl.id}`;
+        container.innerHTML = `
+          <div>
+            <span class="inline-block text-[11px] font-semibold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-red-500/15 text-[#ff0000] mb-2">${pl.countLabel} Playlist</span>
+            <h2 class="text-lg font-bold leading-snug">${pl.title}</h2>
+            <p class="text-sm text-neutral-600 dark:text-[#aaaaaa] mt-1.5">${pl.description}</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 pt-1">
+            <button type="button" id="sharePlBtn" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-medium bg-neutral-100 dark:bg-[#272727] hover:bg-neutral-200 dark:hover:bg-[#3f3f3f]">
+              <i data-lucide="share-2" class="w-4 h-4"></i> Share Playlist
+            </button>
+            <a href="${plUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-medium bg-neutral-100 dark:bg-[#272727] hover:bg-neutral-200 dark:hover:bg-[#3f3f3f]">
+              <i data-lucide="external-link" class="w-4 h-4"></i> Open on YouTube
+            </a>
+          </div>
+          <div class="pt-3 border-t border-neutral-200 dark:border-[#272727]">
+            <h3 class="text-sm font-semibold mb-3">Other Playlists</h3>
+            <div class="space-y-2.5">
+              ${PLAYLISTS.filter(p => p.id !== pl.id).map(p => `
+                <button type="button" data-open-pl="${p.id}" class="w-full flex items-center gap-3 p-2 rounded-xl hover:bg-neutral-100 dark:hover:bg-[#1f1f1f] text-left transition-colors">
+                  <img src="${thumbUrl(p.coverVideoId)}" alt="" class="w-28 aspect-video object-cover rounded-lg shrink-0 bg-neutral-800">
+                  <div class="min-w-0 flex-1">
+                    <p class="text-sm font-medium line-clamp-2">${p.title}</p>
+                    <p class="text-xs text-neutral-500 dark:text-[#aaaaaa] mt-0.5">${p.countLabel}</p>
+                  </div>
+                </button>
+              `).join('')}
+            </div>
+          </div>
+        `;
+        document.getElementById('sharePlBtn').addEventListener('click', () => shareItem(pl.title, plUrl));
+        container.querySelectorAll('[data-open-pl]').forEach(el => {
+          el.addEventListener('click', () => openPlaylist(el.getAttribute('data-open-pl')));
+        });
+        lucide.createIcons();
+        return;
+      }
+
+      const v = VIDEOS.find(item => item.id === state.player.videoId);
+      if (!v) return;
+      const isSaved = state.savedIds.includes(v.id);
+      const watchUrl = `https://www.youtube.com/watch?v=${v.id}`;
+      const upNext = VIDEOS.filter(item => item.id !== v.id).slice(0, 8);
+
+      container.innerHTML = `
+        <div>
+          <h2 class="text-base sm:text-lg font-bold leading-snug">${v.title}</h2>
+          <div class="flex items-center gap-2 text-xs text-neutral-500 dark:text-[#aaaaaa] mt-1">
+            <span>${v.views}</span>
+            <span>•</span>
+            <span>${v.duration}</span>
+            <span>•</span>
+            <span class="text-[#ff0000] font-medium">${v.badge}</span>
+          </div>
+        </div>
+
+        <!-- Channel Row -->
+        <div class="flex items-center justify-between gap-3 py-2 border-y border-neutral-200 dark:border-[#272727]">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <img src="${CHANNEL.avatarUrl}" alt="${CHANNEL.name}" class="w-9 h-9 rounded-full object-cover shrink-0 bg-neutral-800">
+            <div class="min-w-0">
+              <p class="text-sm font-semibold truncate">${CHANNEL.name}</p>
+              <p class="text-xs text-neutral-500 dark:text-[#aaaaaa]">${CHANNEL.subscribers}</p>
+            </div>
+          </div>
+          <a href="${CHANNEL.subscribeUrl}" target="_blank" rel="noopener noreferrer" class="bg-[#ff0000] hover:bg-[#cc0000] text-white text-xs font-semibold px-4 py-2 rounded-full shrink-0 transition-colors">
+            Subscribe
+          </a>
+        </div>
+
+        <!-- Action Pills -->
+        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+          <button type="button" id="playerSaveBtn" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-medium shrink-0 ${isSaved ? 'bg-[#ff0000] text-white' : 'bg-neutral-100 dark:bg-[#272727] hover:bg-neutral-200 dark:hover:bg-[#3f3f3f]'}">
+            <i data-lucide="bookmark" class="w-4 h-4"></i>
+            <span>${isSaved ? 'Saved' : 'Save'}</span>
+          </button>
+          <button type="button" id="playerShareBtn" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-medium bg-neutral-100 dark:bg-[#272727] hover:bg-neutral-200 dark:hover:bg-[#3f3f3f] shrink-0">
+            <i data-lucide="share-2" class="w-4 h-4"></i>
+            <span>Share</span>
+          </button>
+          <a href="${watchUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-medium bg-neutral-100 dark:bg-[#272727] hover:bg-neutral-200 dark:hover:bg-[#3f3f3f] shrink-0">
+            <i data-lucide="external-link" class="w-4 h-4"></i>
+            <span>Watch on YouTube</span>
+          </a>
+        </div>
+
+        <!-- Chapters (if available) -->
+        ${v.chapters && v.chapters.length ? `
+          <div class="bg-neutral-100 dark:bg-[#1f1f1f] rounded-xl p-3">
+            <p class="text-xs font-semibold uppercase tracking-wider text-neutral-500 dark:text-[#aaaaaa] mb-2">Chapters — Tap to Jump</p>
+            <div class="flex gap-2 overflow-x-auto no-scrollbar pb-1">
+              ${v.chapters.map(ch => `
+                <button type="button" data-seek="${ch.time}" class="shrink-0 text-xs font-medium px-3 py-1.5 rounded-lg bg-white dark:bg-[#272727] hover:bg-neutral-200 dark:hover:bg-[#3f3f3f] border border-neutral-200 dark:border-[#3a3a3a] transition-colors">
+                  ${ch.label}
+                </button>
+              `).join('')}
+            </div>
+          </div>
+        ` : ''}
+
+        <!-- Description Box -->
+        <div class="bg-neutral-100 dark:bg-[#1f1f1f] rounded-xl p-3 text-sm">
+          <p class="${state.player.descExpanded ? '' : 'line-clamp-2'} text-neutral-700 dark:text-neutral-300 leading-relaxed">${v.description}</p>
+          <button type="button" id="toggleDescBtn" class="mt-1.5 text-xs font-semibold text-neutral-900 dark:text-white">
+            ${state.player.descExpanded ? 'Show less' : '...more'}
+          </button>
+        </div>
+
+        <!-- Up Next -->
+        <div class="pt-2">
+          <h3 class="text-sm font-semibold mb-3">Up Next from ${CHANNEL.name}</h3>
+          <div class="space-y-3">
+            ${upNext.map(item => `
+              <button type="button" data-play-vid="${item.id}" class="w-full flex gap-3 text-left group">
+                <div class="relative w-36 sm:w-40 aspect-video rounded-xl overflow-hidden bg-neutral-800 shrink-0">
+                  <img src="${thumbUrl(item.id)}" alt="" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-200">
+                  <span class="absolute bottom-1 right-1 bg-black/80 text-white text-[10px] font-semibold px-1.5 py-0.5 rounded">${item.duration}</span>
+                </div>
+                <div class="min-w-0 flex-1 py-0.5">
+                  <p class="text-sm font-medium line-clamp-2 leading-snug">${item.title}</p>
+                  <p class="text-xs text-neutral-500 dark:text-[#aaaaaa] mt-1">${item.badge} • ${item.views}</p>
+                </div>
+              </button>
+            `).join('')}
+          </div>
+        </div>
+      `;
+
+      document.getElementById('playerSaveBtn').addEventListener('click', () => toggleSaveVideo(v.id));
+      document.getElementById('playerShareBtn').addEventListener('click', () => shareItem(v.title, watchUrl));
+      document.getElementById('toggleDescBtn').addEventListener('click', () => {
+        state.player.descExpanded = !state.player.descExpanded;
+        renderPlayerDetails();
+      });
+      container.querySelectorAll('[data-seek]').forEach(btn => {
+        btn.addEventListener('click', () => seekToChapter(Number(btn.getAttribute('data-seek'))));
+      });
+      container.querySelectorAll('[data-play-vid]').forEach(btn => {
+        btn.addEventListener('click', () => openVideo(btn.getAttribute('data-play-vid')));
+      });
+      lucide.createIcons();
+    }
+
+    // =========================================================================
+    // FILTERING & RENDERING VIEWS
+    // =========================================================================
+    function getFilteredVideos() {
+      const q = state.searchQuery.trim().toLowerCase();
+      let list = VIDEOS.filter(v => {
+        if (state.onlySaved && !state.savedIds.includes(v.id)) return false;
+        if (state.activeCategory !== 'all' && v.category !== state.activeCategory) return false;
+        if (q) {
+          return v.title.toLowerCase().includes(q) || v.description.toLowerCase().includes(q) || v.badge.toLowerCase().includes(q);
+        }
+        return true;
+      });
+      if (state.sortBy === 'shortest') {
+        list = [...list].sort((a, b) => a.durationSec - b.durationSec);
+      } else if (state.sortBy === 'longest') {
+        list = [...list].sort((a, b) => b.durationSec - a.durationSec);
+      }
+      return list;
+    }
+
+    function videoCardHTML(v) {
+      const isSaved = state.savedIds.includes(v.id);
+      return `
+        <article class="group flex flex-col">
+          <button type="button" data-play="${v.id}" class="relative w-full aspect-video rounded-xl overflow-hidden bg-neutral-200 dark:bg-[#272727] text-left focus:outline-none">
+            <img src="${thumbUrl(v.id)}" alt="${v.title}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+            <span class="absolute bottom-2 right-2 bg-black/85 text-white text-[11px] font-semibold px-1.5 py-0.5 rounded">${v.duration}</span>
+            <span class="absolute top-2 left-2 bg-black/75 text-white text-[10px] font-medium px-2 py-0.5 rounded-full">${v.badge}</span>
+          </button>
+          <div class="flex gap-2.5 mt-2.5 items-start">
+            <img src="${CHANNEL.avatarUrl}" alt="" class="w-9 h-9 rounded-full object-cover shrink-0 mt-0.5 bg-neutral-800">
+            <div class="min-w-0 flex-1">
+              <button type="button" data-play="${v.id}" class="text-left w-full">
+                <h3 class="text-sm font-semibold leading-snug line-clamp-2 group-hover:text-[#ff0000] transition-colors">${v.title}</h3>
+              </button>
+              <p class="text-xs text-neutral-500 dark:text-[#aaaaaa] mt-1">${CHANNEL.name} • ${v.views}</p>
+            </div>
+            <button type="button" data-save="${v.id}" aria-label="Save video" class="p-1.5 rounded-full hover:bg-neutral-100 dark:hover:bg-[#272727] shrink-0 ${isSaved ? 'text-[#ff0000]' : 'text-neutral-500 dark:text-[#aaaaaa]'}">
+              <i data-lucide="bookmark" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </article>
+      `;
+    }
+
+    function categoryChipsHTML() {
+      const cats = [
+        { id: 'all', label: 'All' },
+        { id: 'health', label: 'Health & Relief' },
+        { id: 'pranayama', label: 'Pranayama' },
+        { id: 'daily', label: 'Daily Yoga' },
+        { id: 'shorts', label: 'Shorts' },
+        { id: 'documentary', label: 'Documentary' }
+      ];
+      return `
+        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar px-3 sm:px-5 py-2.5">
+          ${cats.map(c => {
+            const active = state.activeCategory === c.id;
+            return `<button type="button" data-cat="${c.id}" class="shrink-0 px-3.5 py-1.5 rounded-lg text-xs font-medium transition-colors ${active ? 'bg-neutral-900 text-white dark:bg-white dark:text-neutral-900' : 'bg-neutral-100 dark:bg-[#272727] hover:bg-neutral-200 dark:hover:bg-[#3f3f3f]'}">${c.label}</button>`;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    const POPULAR_ORDER = [
+      'Q3BF2aLpHmQ', // 183K views
+      '3g75hVqdHCY', // 127K views
+      '8IhZPvW4F2U', // 38K views
+      '5XLFznhXbUU', // 30K views
+      'UiYEKkYJczU', // 10K views
+      'Pda7GEqdXkE', // 8.1K views
+      'UyCbbjsYMVQ', // 6.5K views
+      'wbIrjSb4Hs4', // 5.3K views
+      'Zr-PZ8wVI2k', // 4.2K views
+      '0-ZO6JPzS5g'  // 3.6K views
+    ];
+
+    const NEWEST_ORDER = [
+      'eqQALbx6aOI', // Latest (3 days ago)
+      'Pda7GEqdXkE', // 11 days ago
+      'vNruCici8Mg',
+      '0-ZO6JPzS5g',
+      '8IhZPvW4F2U',
+      'Vu5iglwSIlw',
+      'gtT0mYjfMhs',
+      'clH7qMgjLZ8',
+      '3g75hVqdHCY',
+      '0K3bVIP2KM4'
+    ];
+
+    function getHomeVideos() {
+      const pool = VIDEOS.filter(v => v.category !== 'shorts');
+      const order = state.homeFilter === 'newest' ? NEWEST_ORDER : POPULAR_ORDER;
+      const ordered = order.map(id => pool.find(v => v.id === id)).filter(Boolean);
+      const rest = pool.filter(v => !order.includes(v.id));
+      return [...ordered, ...rest].slice(0, 6);
+    }
+
+    function renderHome() {
+      const featured = VIDEOS[0];
+      const homeVideos = getHomeVideos();
+      const shorts = VIDEOS.filter(v => v.category === 'shorts');
+
+      return `
+        <!-- Channel Banner Card -->
+        <section class="px-3 sm:px-5 pt-4">
+          <div class="rounded-2xl bg-gradient-to-br from-neutral-900 via-[#1a1a1a] to-[#2a1212] text-white p-4 sm:p-6 border border-neutral-800 shadow-lg">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div class="flex items-center gap-3.5">
+                <img src="${CHANNEL.avatarUrl}" alt="${CHANNEL.name}" class="w-16 h-16 sm:w-20 sm:h-20 rounded-full object-cover ring-2 ring-[#ff0000] shrink-0 bg-neutral-800">
+                <div>
+                  <h1 class="text-lg sm:text-xl font-bold tracking-tight">${CHANNEL.name}</h1>
+                  <p class="text-xs text-neutral-300 mt-0.5">${CHANNEL.handle} • ${CHANNEL.subscribers} • ${CHANNEL.videoCount}</p>
+                  <p class="text-xs text-neutral-400 mt-1.5 line-clamp-2 max-w-xl">${CHANNEL.tagline}</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
+                <a href="${CHANNEL.subscribeUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 bg-[#ff0000] hover:bg-[#cc0000] text-white text-xs font-semibold px-4 py-2.5 rounded-full transition-colors">
+                  <i data-lucide="bell" class="w-3.5 h-3.5"></i>
+                  <span>Subscribe</span>
+                </a>
+                <button type="button" data-play="${featured.id}" class="inline-flex items-center justify-center gap-1.5 bg-white/10 hover:bg-white/20 text-white text-xs font-semibold px-4 py-2.5 rounded-full transition-colors">
+                  <i data-lucide="play" class="w-3.5 h-3.5"></i>
+                  <span>Intro Video</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Category Chips -->
+        <section class="mt-2">${categoryChipsHTML()}</section>
+
+        ${state.searchQuery || state.onlySaved || state.activeCategory !== 'all' ? `
+          <section class="px-3 sm:px-5 pt-2">
+            <div class="flex items-center justify-between mb-3">
+              <h2 class="text-base font-bold">${state.onlySaved ? 'Saved Videos' : 'Filtered Results'}</h2>
+              <button type="button" id="resetHomeFilters" class="text-xs text-[#ff0000] font-medium">Clear filters</button>
+            </div>
+            ${renderVideoGrid(getFilteredVideos())}
+          </section>
+        ` : `
+          <!-- Popular / Newest Videos with Filter -->
+          <section class="px-3 sm:px-5 pt-2">
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <div class="flex items-center gap-1.5 bg-neutral-100 dark:bg-[#272727] p-1 rounded-xl">
+                <button type="button" data-home-filter="popular" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors ${state.homeFilter === 'popular' ? 'bg-white dark:bg-[#0f0f0f] text-neutral-900 dark:text-white shadow-xs' : 'text-neutral-600 dark:text-[#aaaaaa] hover:text-neutral-900 dark:hover:text-white'}">Popular</button>
+                <button type="button" data-home-filter="newest" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors ${state.homeFilter === 'newest' ? 'bg-white dark:bg-[#0f0f0f] text-neutral-900 dark:text-white shadow-xs' : 'text-neutral-600 dark:text-[#aaaaaa] hover:text-neutral-900 dark:hover:text-white'}">Newest</button>
+              </div>
+              <button type="button" data-goto="videos" class="text-xs font-semibold text-neutral-500 dark:text-[#aaaaaa] hover:text-[#ff0000]">View all</button>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-4 gap-y-6">
+              ${homeVideos.map(videoCardHTML).join('')}
+            </div>
+          </section>
+
+          <!-- Shorts Shelf -->
+          <section class="mt-8 px-3 sm:px-5">
+            <div class="flex items-center gap-2 mb-3">
+              <div class="w-5 h-5 rounded bg-[#ff0000] text-white flex items-center justify-center">
+                <i data-lucide="zap" class="w-3.5 h-3.5"></i>
+              </div>
+              <h2 class="text-base font-bold">Yoga Shorts</h2>
+            </div>
+            <div class="flex gap-3 overflow-x-auto no-scrollbar pb-2">
+              ${shorts.map(s => `
+                <button type="button" data-play="${s.id}" class="shrink-0 w-36 sm:w-40 text-left group">
+                  <div class="relative aspect-[9/14] rounded-xl overflow-hidden bg-neutral-800">
+                    <img src="${thumbUrl(s.id)}" alt="${s.title}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
+                    <span class="absolute bottom-2 left-2 right-2 text-white text-xs font-semibold line-clamp-2 leading-snug">${s.title}</span>
+                  </div>
+                </button>
+              `).join('')}
+            </div>
+          </section>
+
+          <!-- Playlists Preview -->
+          <section class="mt-8 px-3 sm:px-5">
+            <div class="flex items-center justify-between mb-3">
+              <h2 class="text-base font-bold">Curated Playlists</h2>
+              <button type="button" data-goto="playlists" class="text-xs font-semibold text-neutral-500 dark:text-[#aaaaaa] hover:text-[#ff0000]">All playlists</button>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              ${PLAYLISTS.slice(0, 3).map(pl => playlistCardHTML(pl)).join('')}
+            </div>
+          </section>
+        `}
+      `;
+    }
+
+    function renderVideoGrid(list) {
+      if (!list.length) {
+        return `
+          <div class="text-center py-12 px-4 rounded-2xl bg-neutral-100 dark:bg-[#1f1f1f]">
+            <i data-lucide="video-off" class="w-10 h-10 mx-auto text-neutral-400 mb-2"></i>
+            <p class="text-sm font-semibold">No matching videos found</p>
+            <p class="text-xs text-neutral-500 dark:text-[#aaaaaa] mt-1">Try clearing your search or switching categories.</p>
+          </div>
+        `;
+      }
+      return `
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-4 gap-y-6">
+          ${list.map(videoCardHTML).join('')}
+        </div>
+      `;
+    }
+
+    function renderVideos() {
+      const list = getFilteredVideos();
+      return `
+        <div class="pt-2">${categoryChipsHTML()}</div>
+        <div class="px-3 sm:px-5 flex flex-wrap items-center justify-between gap-2 pb-3">
+          <p class="text-xs text-neutral-500 dark:text-[#aaaaaa]">${list.length} video${list.length === 1 ? '' : 's'} ${state.onlySaved ? '(Saved)' : ''}</p>
+          <div class="flex items-center gap-2">
+            <label for="sortSelect" class="text-xs text-neutral-500 dark:text-[#aaaaaa]">Sort:</label>
+            <select id="sortSelect" class="bg-neutral-100 dark:bg-[#272727] text-xs font-medium rounded-lg px-2.5 py-1.5 focus:outline-none">
+              <option value="featured" ${state.sortBy === 'featured' ? 'selected' : ''}>Featured</option>
+              <option value="shortest" ${state.sortBy === 'shortest' ? 'selected' : ''}>Shortest first</option>
+              <option value="longest" ${state.sortBy === 'longest' ? 'selected' : ''}>Longest first</option>
+            </select>
+          </div>
+        </div>
+        <div class="px-3 sm:px-5">
+          ${renderVideoGrid(list)}
+        </div>
+      `;
+    }
+
+    function playlistCardHTML(pl) {
+      return `
+        <article class="rounded-2xl overflow-hidden bg-neutral-100 dark:bg-[#1f1f1f] border border-neutral-200 dark:border-[#272727] flex flex-col">
+          <button type="button" data-play-pl="${pl.id}" class="relative w-full aspect-video bg-neutral-800 group text-left">
+            <img src="${thumbUrl(pl.coverVideoId)}" alt="${pl.title}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+            <div class="absolute inset-y-0 right-0 w-2/5 bg-black/75 backdrop-blur-xs flex flex-col items-center justify-center text-white gap-1">
+              <i data-lucide="list-video" class="w-6 h-6"></i>
+              <span class="text-[11px] font-semibold">PLAY ALL</span>
+            </div>
+            <span class="absolute top-2 left-2 bg-[#ff0000] text-white text-[10px] font-semibold px-2 py-0.5 rounded-full">${pl.countLabel}</span>
+          </button>
+          <div class="p-3.5 flex-1 flex flex-col justify-between gap-3">
+            <div>
+              <h3 class="text-sm font-semibold line-clamp-2 leading-snug">${pl.title}</h3>
+              <p class="text-xs text-neutral-500 dark:text-[#aaaaaa] mt-1.5 line-clamp-2">${pl.description}</p>
+            </div>
+            <div class="flex items-center justify-between pt-2 border-t border-neutral-200 dark:border-[#2e2e2e]">
+              <button type="button" data-play-pl="${pl.id}" class="inline-flex items-center gap-1 text-xs font-semibold text-[#ff0000] hover:underline">
+                <i data-lucide="play" class="w-3.5 h-3.5"></i> Play in App
+              </button>
+              <a href="https://www.youtube.com/playlist?list=${pl.id}" target="_blank" rel="noopener noreferrer" class="text-xs text-neutral-500 dark:text-[#aaaaaa] hover:text-neutral-900 dark:hover:text-white">
+                YouTube ↗
+              </a>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderPlaylists() {
+      const q = state.searchQuery.trim().toLowerCase();
+      const list = q
+        ? PLAYLISTS.filter(p => p.title.toLowerCase().includes(q) || p.description.toLowerCase().includes(q))
+        : PLAYLISTS;
+
+      return `
+        <div class="px-3 sm:px-5 pt-4">
+          <div class="mb-4">
+            <h1 class="text-lg font-bold">Channel Playlists</h1>
+            <p class="text-xs text-neutral-500 dark:text-[#aaaaaa] mt-0.5">Tap any playlist to play all videos inside the official YouTube player.</p>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            ${list.map(playlistCardHTML).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderAbout() {
+      return `
+        <div class="px-3 sm:px-5 pt-4 space-y-5">
+          <!-- Profile Header -->
+          <section class="rounded-2xl bg-neutral-100 dark:bg-[#1f1f1f] border border-neutral-200 dark:border-[#272727] p-5">
+            <div class="flex flex-col sm:flex-row sm:items-center gap-4">
+              <img src="${CHANNEL.avatarUrl}" alt="${CHANNEL.name}" class="w-20 h-20 rounded-full object-cover ring-2 ring-[#ff0000] shrink-0">
+              <div class="flex-1">
+                <h1 class="text-xl font-bold">${CHANNEL.name}, N.I.S.</h1>
+                <p class="text-xs text-neutral-500 dark:text-[#aaaaaa] mt-0.5">${CHANNEL.handle} • ${CHANNEL.subscribers} • ${CHANNEL.videoCount}</p>
+                <p class="text-sm text-neutral-700 dark:text-neutral-300 mt-2.5 leading-relaxed">${CHANNEL.bio}</p>
+              </div>
+            </div>
+          </section>
+
+          <!-- Achievements -->
+          <section class="rounded-2xl bg-neutral-100 dark:bg-[#1f1f1f] border border-neutral-200 dark:border-[#272727] p-5">
+            <h2 class="text-base font-bold flex items-center gap-2 mb-3">
+              <i data-lucide="award" class="w-5 h-5 text-[#ff0000]"></i>
+              <span>Qualifications &amp; Achievements</span>
+            </h2>
+            <ul class="space-y-2.5 text-sm text-neutral-700 dark:text-neutral-300">
+              ${CHANNEL.achievements.map(a => `
+                <li class="flex items-start gap-2.5">
+                  <i data-lucide="check-circle-2" class="w-4 h-4 text-[#ff0000] shrink-0 mt-0.5"></i>
+                  <span>${a}</span>
+                </li>
+              `).join('')}
+            </ul>
+          </section>
+
+          <!-- Books & Documentary -->
+          <section class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="rounded-2xl bg-neutral-100 dark:bg-[#1f1f1f] border border-neutral-200 dark:border-[#272727] p-5">
+              <h2 class="text-base font-bold flex items-center gap-2 mb-3">
+                <i data-lucide="book-open" class="w-5 h-5 text-[#ff0000]"></i>
+                <span>Books Authored</span>
+              </h2>
+              <ul class="space-y-2 text-sm">
+                ${CHANNEL.books.map(b => `
+                  <li class="flex items-center justify-between gap-2 py-1 border-b border-neutral-200 dark:border-[#2e2e2e] last:border-0">
+                    <span class="font-medium">${b.title}</span>
+                    <span class="text-xs text-neutral-500 dark:text-[#aaaaaa] shrink-0">${b.lang} (${b.year})</span>
+                  </li>
+                `).join('')}
+              </ul>
+            </div>
+
+            <div class="rounded-2xl bg-neutral-100 dark:bg-[#1f1f1f] border border-neutral-200 dark:border-[#272727] p-5 flex flex-col justify-between">
+              <div>
+                <h2 class="text-base font-bold flex items-center gap-2 mb-2">
+                  <i data-lucide="film" class="w-5 h-5 text-[#ff0000]"></i>
+                  <span>Documentary Film (2005)</span>
+                </h2>
+                <p class="text-sm text-neutral-700 dark:text-neutral-300 leading-relaxed">
+                  <strong>"KHOJ — A Search Towards Yoga"</strong> is a full-length documentary film exploring the power and discipline of traditional Yoga.
+                </p>
+              </div>
+              <button type="button" data-play="UyCbbjsYMVQ" class="mt-4 w-full inline-flex items-center justify-center gap-2 bg-[#ff0000] hover:bg-[#cc0000] text-white text-xs font-semibold px-4 py-2.5 rounded-xl transition-colors">
+                <i data-lucide="play" class="w-4 h-4"></i>
+                <span>Watch KHOJ Documentary</span>
+              </button>
+            </div>
+          </section>
+
+          <!-- Official Links -->
+          <section class="rounded-2xl bg-neutral-100 dark:bg-[#1f1f1f] border border-neutral-200 dark:border-[#272727] p-5">
+            <h2 class="text-base font-bold mb-3">Official Links</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              ${CHANNEL.socialLinks.map(link => `
+                <a href="${link.url}" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between px-4 py-3 rounded-xl bg-white dark:bg-[#272727] hover:bg-neutral-50 dark:hover:bg-[#333333] border border-neutral-200 dark:border-[#333333] transition-colors">
+                  <span class="flex items-center gap-2.5 text-sm font-medium">
+                    <i data-lucide="${link.icon}" class="w-4 h-4 text-[#ff0000]"></i>
+                    ${link.label}
+                  </span>
+                  <i data-lucide="external-link" class="w-4 h-4 text-neutral-400"></i>
+                </a>
+              `).join('')}
+            </div>
+          </section>
+
+          <!-- Health Disclaimer -->
+          <section class="rounded-2xl bg-amber-500/10 border border-amber-500/20 p-4 text-xs text-neutral-700 dark:text-neutral-300 leading-relaxed">
+            <strong>Wellness Disclaimer:</strong> Yoga and Pranayama practices shared in this app are for educational and general wellness purposes only. They are not a substitute for professional medical diagnosis or treatment. Always consult a qualified physician before beginning new practices if you have existing health conditions.
+          </section>
+        </div>
+      `;
+    }
+
+    function render() {
+      const main = document.getElementById('mainContent');
+      if (state.activeTab === 'home') main.innerHTML = renderHome();
+      else if (state.activeTab === 'videos') main.innerHTML = renderVideos();
+      else if (state.activeTab === 'playlists') main.innerHTML = renderPlaylists();
+      else main.innerHTML = renderAbout();
+
+      // Update bottom nav active state
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        const isActive = btn.getAttribute('data-tab') === state.activeTab;
+        if (isActive) {
+          btn.classList.add('text-[#ff0000]', 'font-semibold');
+          btn.classList.remove('text-neutral-500', 'dark:text-[#aaaaaa]');
+        } else {
+          btn.classList.remove('text-[#ff0000]', 'font-semibold');
+          btn.classList.add('text-neutral-500', 'dark:text-[#aaaaaa]');
+        }
+      });
+
+      bindContentListeners();
+      lucide.createIcons();
+    }
+
+    function bindContentListeners() {
+      const main = document.getElementById('mainContent');
+      main.querySelectorAll('[data-play]').forEach(el => {
+        el.addEventListener('click', () => openVideo(el.getAttribute('data-play')));
+      });
+      main.querySelectorAll('[data-play-pl]').forEach(el => {
+        el.addEventListener('click', () => openPlaylist(el.getAttribute('data-play-pl')));
+      });
+      main.querySelectorAll('[data-save]').forEach(el => {
+        el.addEventListener('click', (e) => {
+          e.stopPropagation();
+          toggleSaveVideo(el.getAttribute('data-save'));
+        });
+      });
+      main.querySelectorAll('[data-cat]').forEach(el => {
+        el.addEventListener('click', () => {
+          state.activeCategory = el.getAttribute('data-cat');
+          render();
+        });
+      });
+      main.querySelectorAll('[data-home-filter]').forEach(el => {
+        el.addEventListener('click', () => {
+          state.homeFilter = el.getAttribute('data-home-filter');
+          render();
+        });
+      });
+      main.querySelectorAll('[data-goto]').forEach(el => {
+        el.addEventListener('click', () => {
+          state.activeTab = el.getAttribute('data-goto');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+          render();
+        });
+      });
+      const sortSel = document.getElementById('sortSelect');
+      if (sortSel) {
+        sortSel.addEventListener('change', (e) => {
+          state.sortBy = e.target.value;
+          render();
+        });
+      }
+      const resetHome = document.getElementById('resetHomeFilters');
+      if (resetHome) {
+        resetHome.addEventListener('click', () => {
+          state.activeCategory = 'all';
+          state.searchQuery = '';
+          state.onlySaved = false;
+          document.getElementById('searchInput').value = '';
+          updateSavedBadge();
+          render();
+        });
+      }
+    }
+
+    // =========================================================================
+    // INIT & GLOBAL CONTROLS
+    // =========================================================================
+    function init() {
+      loadPrefs();
+      applyTheme();
+      updateSavedBadge();
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.activeTab = btn.getAttribute('data-tab');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+          render();
+        });
+      });
+
+      document.getElementById('brandBtn').addEventListener('click', () => {
+        state.activeTab = 'home';
+        state.activeCategory = 'all';
+        state.onlySaved = false;
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        updateSavedBadge();
+        render();
+      });
+
+      document.getElementById('themeToggleBtn').addEventListener('click', () => {
+        state.theme = state.theme === 'dark' ? 'light' : 'dark';
+        savePrefs();
+        applyTheme();
+        lucide.createIcons();
+      });
+
+      document.getElementById('savedFilterBtn').addEventListener('click', () => {
+        state.onlySaved = !state.onlySaved;
+        if (state.onlySaved && state.activeTab !== 'videos' && state.activeTab !== 'home') {
+          state.activeTab = 'videos';
+        }
+        updateSavedBadge();
+        render();
+        showToast(state.onlySaved ? 'Showing saved videos' : 'Showing all videos');
+      });
+
+      const searchWrap = document.getElementById('searchBarWrap');
+      const searchInput = document.getElementById('searchInput');
+      const clearSearchBtn = document.getElementById('clearSearchBtn');
+
+      document.getElementById('searchToggleBtn').addEventListener('click', () => {
+        searchWrap.classList.toggle('hidden');
+        if (!searchWrap.classList.contains('hidden')) {
+          searchInput.focus();
+        }
+      });
+
+      document.getElementById('closeSearchBtn').addEventListener('click', () => {
+        searchWrap.classList.add('hidden');
+        state.searchQuery = '';
+        searchInput.value = '';
+        clearSearchBtn.classList.add('hidden');
+        render();
+      });
+
+      searchInput.addEventListener('input', (e) => {
+        state.searchQuery = e.target.value;
+        clearSearchBtn.classList.toggle('hidden', !state.searchQuery);
+        if (state.activeTab === 'about') state.activeTab = 'videos';
+        render();
+      });
+
+      clearSearchBtn.addEventListener('click', () => {
+        state.searchQuery = '';
+        searchInput.value = '';
+        clearSearchBtn.classList.add('hidden');
+        searchInput.focus();
+        render();
+      });
+
+      document.getElementById('closePlayerBtn').addEventListener('click', closePlayer);
+
+      render();
+    }
+
+    window.addEventListener('DOMContentLoaded', init);
+    if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>
